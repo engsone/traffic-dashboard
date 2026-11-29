@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>تسجيل حضور الاجتماع</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{
+  --primary:#407189; --brick:#A8483D; --taupe:#7B6756; --gray:#636569; --green:#3E7761; --gold:#C6A230;
+  --bg:#f4f6f7; --card:#fff; --line:#e3e7ea; --primary-t:#e8f0f3; --green-t:#e7f1ec; --brick-t:#f6e9e7; --gold-t:#f8f2df;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;background:var(--bg);color:#2b2d30;font-size:15px}
+header{background:var(--primary);color:#fff;padding:16px 20px}
+header h1{margin:0;font-size:20px;font-weight:700}
+header p{margin:4px 0 0;font-size:13px;opacity:.85}
+main{max-width:1100px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--gray);flex:1;min-width:180px}
+input,select{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#2b2d30}
+input:focus,select:focus{outline:2px solid var(--primary-t);border-color:var(--primary)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:#2b2d30;border-radius:8px;padding:9px 14px;font-weight:500}
+button:hover{border-color:var(--primary)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn-green{background:var(--green);border-color:var(--green);color:#fff}
+.btn-brick{background:var(--brick);border-color:var(--brick);color:#fff}
+.muted{color:var(--gray);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{border-radius:10px;padding:10px 12px;border:1px solid var(--line)}
+.stat b{display:block;font-size:24px}
+.stat span{font-size:12px;color:var(--gray)}
+.s-all{background:var(--primary-t)} .s-all b{color:var(--primary)}
+.s-in{background:var(--green-t)} .s-in b{color:var(--green)}
+.s-out{background:var(--brick-t)} .s-out b{color:var(--brick)}
+.s-left{background:var(--gold-t)} .s-left b{color:#8a6f16}
+.caller{text-align:center;padding:20px 10px}
+.caller .who{font-size:30px;font-weight:700;color:var(--primary);margin:6px 0}
+.caller .meta{color:var(--gray);font-size:14px}
+.caller .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.caller .actions button{min-width:110px;padding:12px 18px;font-size:16px}
+.keys{margin-top:8px;font-size:12px;color:var(--gray)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;font-size:14px}
+th{color:var(--gray);font-weight:600;font-size:13px;background:#fafbfb;position:sticky;top:0}
+tr.current td{background:var(--gold-t)}
+.badge{display:inline-block;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600}
+.b-in{background:var(--green-t);color:var(--green)}
+.b-out{background:var(--brick-t);color:var(--brick)}
+.b-none{background:#eef0f1;color:var(--gray)}
+.mini{padding:4px 9px;font-size:12px}
+.tablewrap{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.empty{text-align:center;padding:30px;color:var(--gray)}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:16px;text-align:center;color:var(--gray)}
+.drop.over{border-color:var(--primary);background:var(--primary-t)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2b2d30;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)} .caller .who{font-size:24px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>تسجيل حضور الاجتماع</h1>
+  <p>القائمة والحضور محفوظان على هذا الجهاز فقط، ولا يُرسل أي شيء لأي خادم.</p>
+</header>
+<main>
+
+  <section class="card">
+    <div class="row">
+      <label>اسم الاجتماع<input id="mName" placeholder="مثال: اجتماع مهندسي السلامة الشهري"></label>
+      <label style="max-width:200px">تاريخ الاجتماع<input id="mDate" type="date"></label>
+      <button id="newSession" class="btn-primary">اجتماع جديد</button>
+    </div>
+    <p class="muted" id="sessionInfo" style="margin:10px 0 0"></p>
+  </section>
+
+  <section class="card" id="rosterCard">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <div>
+        <b>قائمة الموظفين</b>
+        <div class="muted" id="rosterInfo">لم تُرفع قائمة بعد.</div>
+      </div>
+      <div class="row" style="flex:0 0 auto">
+        <button id="pickFile">رفع ملف Excel</button>
+        <button id="dlTemplate">تنزيل القالب</button>
+      </div>
+    </div>
+    <div class="drop" id="drop" style="margin-top:12px">اسحب ملف Excel هنا: الأعمدة «الاسم» و«المنطقة» (و«المسمى» اختياري). يقبل أيضاً ملف «الدليل المركزي» كما هو.</div>
+    <input type="file" id="file" accept=".xlsx,.xls,.csv" hidden>
+  </section>
+
+  <section class="card">
+    <div class="stats">
+      <div class="stat s-all"><b id="cAll">0</b><span>الإجمالي</span></div>
+      <div class="stat s-in"><b id="cIn">0</b><span>حاضر</span></div>
+      <div class="stat s-out"><b id="cOut">0</b><span>غائب</span></div>
+      <div class="stat s-left"><b id="cLeft">0</b><span>لم يُسجَّل</span></div>
+    </div>
+  </section>
+
+  <section class="card caller">
+    <div class="muted">التالي في المناداة</div>
+    <div class="who" id="callName">—</div>
+    <div class="meta" id="callMeta">ارفع قائمة الموظفين للبدء.</div>
+    <div class="actions">
+      <button id="bIn" class="btn-green">حاضر</button>
+      <button id="bOut" class="btn-brick">غائب</button>
+      <button id="bSkip">تخطي</button>
+      <button id="bUndo">تراجع</button>
+    </div>
+    <div class="keys">اختصارات: ح أو P = حاضر · غ أو A = غائب · مسافة = تخطي · Backspace = تراجع</div>
+  </section>
+
+  <section class="card">
+    <div class="row" style="margin-bottom:12px">
+      <label>بحث<input id="q" placeholder="اسم أو منطقة"></label>
+      <label style="max-width:220px">المنطقة<select id="fRegion"><option value="">كل المناطق</option></select></label>
+      <label style="max-width:180px">الحالة<select id="fStatus">
+        <option value="">الكل</option><option value="none">لم يُسجَّل</option><option value="in">حاضر</option><option value="out">غائب</option>
+      </select></label>
+      <button id="export" class="btn-gold">تصدير Excel</button>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>#</th><th>الاسم</th><th>المنطقة</th><th>المسمى</th><th>الحالة</th><th>الوقت</th><th>تعديل</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="empty" id="empty">لا توجد أسماء.</div>
+    </div>
+  </section>
+
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var KEY_ROSTER='att_roster_v1', KEY_SESSION='att_session_v1';
+  var roster=[];   // {id,name,region,title}
+  var session={name:'',date:'',marks:{},history:[],cursor:0};
+  var $=function(id){return document.getElementById(id)};
+
+  function load(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}}
+  function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  function toast(t){var el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('show')},1800)}
+  function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  function nowTime(){var d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function cleanRegion(r){return String(r||'').replace(/^منطقة\s+/,'').replace(/^المنطقة\s+/,'').trim()}
+
+  // ---------- roster ----------
+  function pickCol(headers,names){
+    for(var i=0;i<headers.length;i++){var h=String(headers[i]||'').replace(/\s+/g,' ').trim();
+      for(var j=0;j<names.length;j++){if(h===names[j]||h.indexOf(names[j])===0)return i}}
+    return -1;
+  }
+  function parseWorkbook(wb){
+    var best=null;
+    wb.SheetNames.forEach(function(sn){
+      if(best)return;
+      var rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:''});
+      for(var r=0;r<Math.min(rows.length,10);r++){
+        var h=rows[r], ni=pickCol(h,['الاسم بالكامل','الاسم','Name']), ri=pickCol(h,['المنطقة','Region']);
+        if(ni>=0&&ri>=0){best={rows:rows,start:r+1,ni:ni,ri:ri,ti:pickCol(h,['المسمى الوظيفي','المسمى','Title'])};return}
+      }
+    });
+    if(!best)return null;
+    var out=[],seen={};
+    for(var k=best.start;k<best.rows.length;k++){
+      var row=best.rows[k],name=String(row[best.ni]||'').trim();
+      if(!name)continue;
+      var region=cleanRegion(row[best.ri]), title=best.ti>=0?String(row[best.ti]||'').trim():'';
+      var key=name.replace(/\s+/g,' ');
+      if(seen[key]){ if(region&&seen[key].region.indexOf(region)<0) seen[key].region+=' / '+region; continue; }
+      var item={id:'p'+out.length+'_'+key.length,name:name,region:region,title:title};
+      seen[key]=item; out.push(item);
+    }
+    return out;
+  }
+  function handleFile(f){
+    if(!f)return;
+    var rd=new FileReader();
+    rd.onload=function(e){
+      try{
+        var wb=XLSX.read(new Uint8Array(e.target.result),{type:'array'});
+        var list=parseWorkbook(wb);
+        if(!list||!list.length){toast('ما لقيت عمودي «الاسم» و«المنطقة» في الملف');return}
+        if(Object.keys(session.marks).length && !confirm('فيه حضور مسجّل للاجتماع الحالي. استبدال القائمة يمسحه. متابعة؟'))return;
+        roster=list; save(KEY_ROSTER,{list:roster,file:f.name,at:new Date().toISOString()});
+        session.marks={};session.history=[];session.cursor=0;save(KEY_SESSION,session);
+        fillRegions();render();toast('تم رفع '+roster.length+' اسماً');
+      }catch(err){toast('تعذّر قراءة الملف')}
+    };
+    rd.readAsArrayBuffer(f);
+  }
+  $('pickFile').onclick=function(){$('file').click()};
+  $('file').onchange=function(){handleFile(this.files[0]);this.value=''};
+  var drop=$('drop');
+  ['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over')})});
+  ['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over')})});
+  drop.addEventListener('drop',function(e){handleFile(e.dataTransfer.files[0])});
+  $('dlTemplate').onclick=function(){
+    var ws=XLSX.utils.aoa_to_sheet([['الاسم','المنطقة','المسمى'],['م. مثال الاسم','تبوك','مهندس فحص']]);
+    ws['!cols']=[{wch:30},{wch:18},{wch:24}];
+    var wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};XLSX.utils.book_append_sheet(wb,ws,'القائمة');
+    XLSX.writeFile(wb,'قالب_قائمة_الحضور.xlsx');
+  };
+
+  // ---------- session ----------
+  function startNew(){
+    if(Object.keys(session.marks).length && !confirm('بدء اجتماع جديد يمسح الحضور الحالي. صدّرت الملف؟ متابعة؟'))return;
+    session={name:$('mName').value.trim(),date:$('mDate').value||today(),marks:{},history:[],cursor:0};
+    save(KEY_SESSION,session);render();toast('بدأ اجتماع جديد');
+  }
+  $('newSession').onclick=startNew;
+  $('mName').oninput=function(){session.name=this.value.trim();save(KEY_SESSION,session);info()};
+  $('mDate').onchange=function(){session.date=this.value;save(KEY_SESSION,session);info()};
+  function info(){
+    var n=Object.keys(session.marks).length;
+    $('sessionInfo').textContent=(session.name||'اجتماع بلا اسم')+' · '+(session.date||today())+(n?' · سُجّل '+n+' من '+roster.length:'');
+  }
+
+  // ---------- marking ----------
+  function order(){return roster}
+  function nextIndex(from){
+    var list=order();
+    for(var i=0;i<list.length;i++){var k=(from+i)%list.length;if(!session.marks[list[k].id])return k}
+    return -1;
+  }
+  function mark(id,status){
+    var prev=session.marks[id]||null;
+    session.history.push({id:id,prev:prev,cursor:session.cursor});
+    if(status)session.marks[id]={s:status,t:nowTime()};else delete session.marks[id];
+    save(KEY_SESSION,session);
+  }
+  function current(){var i=nextIndex(session.cursor);return i<0?null:{i:i,p:order()[i]}}
+  function callAct(status){
+    var c=current();if(!c)return;
+    if(status==='skip'){session.history.push({id:null,prev:null,cursor:session.cursor});session.cursor=(c.i+1)%order().length;save(KEY_SESSION,session);render();return}
+    mark(c.p.id,status);session.cursor=(c.i+1)%order().length;save(KEY_SESSION,session);render();
+  }
+  function undo(){
+    var h=session.history.pop();if(!h){toast('لا يوجد ما يُتراجع عنه');return}
+    if(h.id){if(h.prev)session.marks[h.id]=h.prev;else delete session.marks[h.id]}
+    session.cursor=h.cursor;save(KEY_SESSION,session);render();
+  }
+  $('bIn').onclick=function(){callAct('in')};
+  $('bOut').onclick=function(){callAct('out')};
+  $('bSkip').onclick=function(){callAct('skip')};
+  $('bUndo').onclick=undo;
+  document.addEventListener('keydown',function(e){
+    var tag=(e.target.tagName||'').toLowerCase();if(tag==='input'||tag==='select'||tag==='textarea')return;
+    var k=e.key;
+    if(k==='ح'||k==='p'||k==='P'){e.preventDefault();callAct('in')}
+    else if(k==='غ'||k==='a'||k==='A'){e.preventDefault();callAct('out')}
+    else if(k===' '){e.preventDefault();callAct('skip')}
+    else if(k==='Backspace'){e.preventDefault();undo()}
+  });
+
+  // ---------- render ----------
+  function fillRegions(){
+    var sel=$('fRegion'),cur=sel.value,set={};
+    roster.forEach(function(p){if(p.region)set[p.region]=1});
+    sel.innerHTML='<option value="">كل المناطق</option>'+Object.keys(set).sort(function(a,b){return a.localeCompare(b,'ar')}).map(function(r){return'<option>'+esc(r)+'</option>'}).join('');
+    sel.value=cur;
+  }
+  function render(){
+    $('mName').value=session.name||'';$('mDate').value=session.date||today();info();
+    var ri=load(KEY_ROSTER);
+    $('rosterInfo').textContent=roster.length?(roster.length+' اسماً'+(ri&&ri.file?' · من «'+ri.file+'»':'')+(ri&&ri.at?' · '+ri.at.slice(0,10):'')):'لم تُرفع قائمة بعد.';
+    var inN=0,outN=0;roster.forEach(function(p){var m=session.marks[p.id];if(m&&m.s==='in')inN++;else if(m&&m.s==='out')outN++});
+    $('cAll').textContent=roster.length;$('cIn').textContent=inN;$('cOut').textContent=outN;$('cLeft').textContent=roster.length-inN-outN;
+    var c=current();
+    ['bIn','bOut','bSkip'].forEach(function(b){$(b).disabled=!c});
+    $('bUndo').disabled=!session.history.length;
+    if(!roster.length){$('callName').textContent='—';$('callMeta').textContent='ارفع قائمة الموظفين للبدء.'}
+    else if(!c){$('callName').textContent='اكتملت المناداة';$('callMeta').textContent='الكل مسجّل. صدّر الملف.'}
+    else{$('callName').textContent=c.p.name;$('callMeta').textContent=[c.p.region,c.p.title].filter(Boolean).join(' · ')}
+    var q=$('q').value.trim(),fr=$('fRegion').value,fs=$('fStatus').value;
+    var rows=[];
+    roster.forEach(function(p,i){
+      var m=session.marks[p.id],st=m?m.s:'none';
+      if(fr&&p.region!==fr)return;
+      if(fs&&st!==fs)return;
+      if(q&&(p.name+' '+p.region+' '+p.title).indexOf(q)<0)return;
+      var badge=st==='in'?'<span class="badge b-in">حاضر</span>':st==='out'?'<span class="badge b-out">غائب</span>':'<span class="badge b-none">لم يُسجَّل</span>';
+      rows.push('<tr'+(c&&c.p.id===p.id?' class="current"':'')+'><td>'+(i+1)+'</td><td>'+esc(p.name)+'</td><td>'+esc(p.region)+'</td><td>'+esc(p.title)+'</td><td>'+badge+'</td><td>'+(m?m.t:'')+'</td><td>'+
+        '<button class="mini" data-id="'+p.id+'" data-s="in">حاضر</button> <button class="mini" data-id="'+p.id+'" data-s="out">غائب</button> <button class="mini" data-id="'+p.id+'" data-s="">مسح</button></td></tr>');
+    });
+    $('tbody').innerHTML=rows.join('');
+    $('empty').style.display=rows.length?'none':'block';
+  }
+  $('tbody').onclick=function(e){var b=e.target.closest('button[data-id]');if(!b)return;mark(b.dataset.id,b.dataset.s||null);render()};
+  ['q','fRegion','fStatus'].forEach(function(id){$(id).addEventListener(id==='q'?'input':'change',render)});
+
+  // ---------- export ----------
+  $('export').onclick=function(){
+    if(!roster.length){toast('لا توجد قائمة');return}
+    var name=session.name||'اجتماع',date=session.date||today();
+    var aoa=[['اسم الاجتماع',name],['التاريخ',date],[],['#','الاسم','المنطقة','المسمى','الحالة','وقت التسجيل']];
+    var inN=0,outN=0;
+    roster.forEach(function(p,i){var m=session.marks[p.id],st=m?(m.s==='in'?'حاضر':'غائب'):'لم يُسجَّل';if(m&&m.s==='in')inN++;if(m&&m.s==='out')outN++;
+      aoa.push([i+1,p.name,p.region,p.title,st,m?m.t:''])});
+    aoa.push([]);aoa.push(['الإجمالي',roster.length]);aoa.push(['حاضر',inN]);aoa.push(['غائب',outN]);aoa.push(['لم يُسجَّل',roster.length-inN-outN]);
+    var ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=[{wch:6},{wch:32},{wch:18},{wch:26},{wch:12},{wch:12}];
+    var wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};XLSX.utils.book_append_sheet(wb,ws,'الحضور');
+    var safe=(name+' - '+date).replace(/[\\\/:*?"<>|]/g,'-');
+    XLSX.writeFile(wb,'حضور - '+safe+'.xlsx');
+  };
+
+  // ---------- init ----------
+  var r=load(KEY_ROSTER);if(r&&r.list)roster=r.list;
+  var s=load(KEY_SESSION);if(s&&s.marks)session=s;
+  if(!session.date)session.date=today();
+  fillRegions();render();
+})();
+</script>
+</body>
+</html>
