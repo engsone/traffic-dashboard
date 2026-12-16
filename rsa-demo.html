@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سجل تدقيق معاملات السلامة المرورية</title>
+<meta name="claude:search" content="عينة تفاعلية لسجل تدقيق معاملات السلامة المرورية (RSA): تسجيل معاملة بمرفقاتها، كتابة ملاحظات المدققين، إرسالها لموظف الهيئة، ثم تصديرها بخطاب وورقة ملاحظات. فيها سجل بحث وتصدير Excel، وتبديل بين دور المدقق ودور موظف الهيئة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f5,#101614);--card:light-dark(#fff,#18211e);--ink:light-dark(#1d2523,#e6ece9);--mut:light-dark(#636569,#9aa5a1);--line:light-dark(#dfe5e2,#2b3633);--g:#3E7761;--gs:light-dark(#e6f0eb,#1d332b);--gold:#C6A230;--gold-s:light-dark(#faf3dc,#33301f);--red:#A8483D;--red-s:light-dark(#f7e7e4,#3a2522);--blue:#407189;--blue-s:light-dark(#e5eef3,#1c2c35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:700px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:var(--g);color:#fff}
+.hd{max-width:1240px;margin:auto;padding:14px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.hd h1{margin:0;font-size:22px;line-height:1.3;font-weight:800}
+.hd small{display:block;font-size:13px;opacity:.85;font-weight:600}
+.who{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.12);padding:6px 10px;border-radius:10px}
+.who label{font-size:13px}
+.who select{background:#fff;color:#1d2523;border:0;border-radius:8px;padding:8px 10px;min-height:40px;font-size:15px}
+.demo{background:var(--gold-s);color:var(--ink);font-size:13px;text-align:center;padding:6px 12px;border-bottom:1px solid var(--line)}
+</style>
+<header><div class="hd">
+  <div><h1>سجل تدقيق معاملات السلامة المرورية</h1><small>تدقيق السلامة على الطرق (RSA) — يورو جروب والهيئة العامة للطرق</small></div>
+  <div class="who"><label for="me">أنا:</label><select id="me"></select></div>
+</div></header>
+<div class="demo">عينة تجريبية: الأسماء والمعاملات افتراضية، والبيانات تنحفظ في متصفحك فقط. غيّر «أنا» من فوق لتجرب دور المدقق ودور موظف الهيئة.</div>
+
+<style>
+main{max-width:1240px;margin:auto;padding:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 12px;font-size:18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sp{flex:1}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 16px;min-height:44px;font-weight:700}
+.btn.p{background:var(--g);color:#fff;border-color:var(--g)}
+.btn.gold{background:var(--gold);color:#1d2523;border-color:var(--gold)}
+.btn.sm{min-height:34px;padding:4px 10px;font-size:13px;font-weight:600}
+.btn.x{color:var(--red);border-color:transparent;background:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:40px;font-weight:600}
+.tab b{margin-inline-start:6px;background:var(--gs);border-radius:999px;padding:0 8px}
+.tab.on{background:var(--g);color:#fff;border-color:var(--g)}.tab.on b{background:rgba(255,255,255,.2)}
+.search{flex:1 1 260px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px;font-size:16px;min-height:44px}
+table{width:100%;border-collapse:collapse}
+th{background:var(--gs);text-align:start;font-size:13px;padding:9px 10px;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}
+tr.go{cursor:pointer}tr.go:hover td{background:var(--gs)}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.s1{background:var(--blue-s);color:var(--blue)}.s2{background:var(--gold-s);color:#8a6d12}.s3{background:var(--gs);color:var(--g)}
+.k1{background:var(--red-s);color:var(--red)}.k2{background:var(--blue-s);color:var(--blue)}.k3{background:var(--gold-s);color:#8a6d12}
+.mut{color:var(--mut);font-size:13px}
+.empty{text-align:center;color:var(--mut);padding:28px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+</style>
+<main id="app"></main>
+
+<style>
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.f label{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+.f input,.f select,.f textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 12px;font-size:16px;min-height:44px}
+.f textarea{min-height:90px;resize:vertical}
+.f .hint{font-size:12px;color:var(--mut);margin-top:3px}
+.req::after{content:" *";color:var(--red)}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--mut)}
+.drop.on{border-color:var(--g);background:var(--gs)}
+.files{list-style:none;margin:10px 0 0;padding:0}
+.files li{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+.files li a{color:var(--blue);font-weight:600;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:4px 12px;min-height:40px}
+.chip input{width:18px;height:18px;accent-color:var(--g)}
+.warn{background:var(--gold-s);border-radius:10px;padding:10px 14px;font-size:14px;margin-top:10px}
+.err{background:var(--red-s);color:var(--red);border-radius:10px;padding:10px 14px;font-size:14px;margin-top:10px;font-weight:600}
+</style>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0 4px}
+.st{border-top:5px solid var(--line);padding-top:6px;font-size:13px;font-weight:700;color:var(--mut)}
+.st.done{border-color:var(--g);color:var(--g)}.st.now{border-color:var(--gold);color:var(--ink)}
+.th{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
+.th h2{font-size:22px;margin:0;line-height:1.35}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px 18px;margin-top:12px}
+.meta div span{display:block;font-size:12px;color:var(--mut)}
+.meta div b{font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.nadd{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) minmax(0,170px) auto;gap:8px;align-items:start;margin-top:10px}
+@media(max-width:700px){.nadd{grid-template-columns:minmax(0,1fr)}}
+.sug{position:relative}
+.sug ul{position:absolute;z-index:5;inset-inline:0;top:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;list-style:none;margin:4px 0 0;padding:4px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.sug li{padding:8px 10px;border-radius:8px;cursor:pointer;font-size:14px}
+.sug li:hover,.sug li.on{background:var(--gs)}
+.sug li small{color:var(--mut);margin-inline-start:6px}
+.dec{display:grid;gap:8px}
+.dec label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+.dec label:has(input:checked){border-color:var(--g);background:var(--gs)}
+.dec input{margin-top:6px;width:18px;height:18px;accent-color:var(--g)}
+.dec b{display:block}.dec small{color:var(--mut)}
+.tl{list-style:none;margin:0;padding:0;border-inline-start:3px solid var(--gs)}
+.tl li{padding:4px 14px 10px;position:relative;font-size:14px}
+.tl li::before{content:"";position:absolute;inset-inline-start:-8px;top:10px;width:12px;height:12px;border-radius:50%;background:var(--g)}
+.tl small{display:block;color:var(--mut)}
+.src{font-size:11px;font-weight:700;border-radius:6px;padding:0 6px;background:var(--blue-s);color:var(--blue);margin-inline-start:4px}
+.f .letter,.letter{width:100%;min-height:340px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--card);font-size:15px;line-height:1.8}
+dialog{border:0;border-radius:16px;padding:0;max-width:min(560px,94vw);width:100%;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dl{padding:20px}.dl h3{margin:0 0 10px}
+.toast{position:fixed;bottom:18px;inset-inline:0;margin:auto;width:max-content;max-width:92vw;background:#1d2523;color:#fff;padding:10px 18px;border-radius:10px;font-weight:600;z-index:50}
+</style>
+<dialog id="dlg"><div class="dl" id="dlgBody"></div></dialog>
+<div id="toast" class="toast" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+{
+/* ---------- بيانات ثابتة للعينة ---------- */
+const PEOPLE=[
+ {id:'hassan',name:'م. حسان',side:'euro'},
+ {id:'qais',name:'م. قيس',side:'euro'},
+ {id:'haseeb',name:'م. حسيب',side:'euro'},
+ {id:'qadri',name:'م. قدري',side:'euro'},
+ {id:'talal',name:'م. طلال',side:'euro'},
+ {id:'zahrani',name:'م. الزهراني',side:'rga'},
+ {id:'sharari',name:'م. الشراري',side:'rga'},
+ {id:'fraidi',name:'م. الفريدي',side:'rga'}];
+const REGIONS=['الرياض','الشرقية','مكة المكرمة','المدينة المنورة','القصيم','حائل','عسير','جازان','الباحة','نجران','تبوك','الجوف','الحدود الشمالية'];
+const KINDS=['وسائل سلامة','محطة وقود','تحويلة مرورية','مخطط لوحات إرشادية','خطاب','تقرير','أخرى'];
+const DEC={A:['معتمد','بدون ملاحظات تمنع التنفيذ'],B:['معتمد بملاحظات','ينفّذ مع الأخذ بالملاحظات'],C:['يُعدّل ويُعاد تقديمه','لازم تعديل وتقديم إصدار جديد'],D:['مرفوض','لا يصلح للتنفيذ'],E:['لا مانع مع ملاحظات','لا مانع مبدئياً مع الملاحظات']};
+const STATUS={1:'عند المدققين',2:'عند الهيئة',3:'صدرت'};
+const KEY='rsa_demo_v1';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=id=>PEOPLE.find(p=>p.id===id)||{name:id,side:''};
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const now=()=>{const d=new Date();return today()+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+const norm=s=>String(s||'').replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim().toLowerCase();
+const uid=()=>Math.random().toString(36).slice(2,10);
+
+/* ---------- الحفظ ---------- */
+let S;
+function seed(){
+ const t=[
+  {id:'t1',no:'4700128831',date:'2026-12-14',title:'مخطط وسائل السلامة لأعمال صيانة طريق تبوك - الوجه (كم 40 إلى 55)',region:'تبوك',from:'شركة العايد للمقاولات',kinds:['وسائل سلامة'],auditors:['hassan','qais'],status:1,rec:'',files:[{id:'f1',name:'خطاب الهيئة.pdf',size:182000},{id:'f2',name:'مخطط وسائل السلامة.pdf',size:2450000}],
+   notes:[{id:'n1',ref:'مخطط 2',text:'تمديد طول منطقة الاستدقاق (Taper) حسب سرعة الطريق 120 كم/س وفق الدليل الموحد 305',type:1,by:'qais',at:'2026-12-15 10:12',src:'euro'},{id:'n2',ref:'مخطط 3',text:'إضافة لوحة تحذيرية مسبقة على بعد 1500 م قبل منطقة العمل',type:1,by:'hassan',at:'2026-12-15 10:40',src:'euro'}],
+   log:[['2026-12-14 09:30','hassan','سجّل المعاملة ورفع مرفقين'],['2026-12-15 10:12','qais','أضاف ملاحظة'],['2026-12-15 10:40','hassan','أضاف ملاحظة']]},
+  {id:'t2',no:'4700127904',date:'2026-12-09',title:'تحويلة مرورية مؤقتة لأعمال جسر على طريق 15 (تبوك - المدينة)',region:'تبوك',from:'شركة آل طاوي للتشييد والبناء',kinds:['تحويلة مرورية'],auditors:['hassan','talal'],status:2,rec:'C',to:'zahrani',sentAt:'2026-12-11 13:05',sentBy:'hassan',msg:'نرجو اعتماد الإعادة للمقاول قبل بدء الأعمال.',files:[{id:'f3',name:'مخطط التحويلة.pdf',size:3100000}],
+   notes:[{id:'n3',ref:'مخطط 1',text:'عدم وجود حواجز خرسانية (نيوجرسي) بين المسار المحوّل ومنطقة العمل',type:1,by:'talal',at:'2026-12-10 11:00',src:'euro'},{id:'n4',ref:'مخطط 1',text:'زيادة الإنارة الليلية عند بداية التحويلة',type:2,by:'hassan',at:'2026-12-10 11:20',src:'euro'}],
+   log:[['2026-12-09 08:50','hassan','سجّل المعاملة'],['2026-12-10 11:20','hassan','أضاف ملاحظة'],['2026-12-11 13:05','hassan','أرسلها إلى م. الزهراني']]},
+  {id:'t3',no:'4700125519',date:'2026-12-01',title:'محطة وقود ومجمع خدمات على طريق الملك سلمان',region:'تبوك',from:'مكتب الأفق للاستشارات الهندسية',kinds:['محطة وقود'],auditors:['qais','haseeb'],status:3,rec:'B',final:'B',to:'zahrani',sentAt:'2026-12-03 09:15',sentBy:'qais',doneAt:'2026-12-04 12:30',reply:'نتفق مع ملاحظات فريق التدقيق.',files:[{id:'f4',name:'مخطط الموقع العام.pdf',size:1800000}],
+   notes:[{id:'n5',ref:'لوحة 4',text:'تعديل نصف قطر المنعطف عند مخرج المحطة ليتناسب مع الشاحنات',type:1,by:'qais',at:'2026-12-02 10:00',src:'euro'},{id:'n6',ref:'',text:'تحديد مسار المشاة داخل الموقع بدهانات أرضية',type:2,by:'zahrani',at:'2026-12-04 12:20',src:'rga'}],
+   log:[['2026-12-01 10:00','qais','سجّل المعاملة'],['2026-12-03 09:15','qais','أرسلها إلى م. الزهراني'],['2026-12-04 12:20','zahrani','أضاف ملاحظة الهيئة'],['2026-12-04 12:30','zahrani','صدّر المعاملة']]},
+  {id:'t4',no:'4700128990',date:'2026-12-15',title:'مخطط لوحات إرشادية لتقاطع طريق 8784 مع طريق 80',region:'تبوك',from:'شركة المردوف للمقاولات',kinds:['مخطط لوحات إرشادية'],auditors:['talal','qadri'],status:1,rec:'',files:[],notes:[],log:[['2026-12-15 12:00','talal','سجّل المعاملة']]}];
+ return {tx:t,lib:{}};
+}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.tx)return s}catch(e){}return seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+S=load();
+
+/* الملفات الفعلية في IndexedDB (مع بديل في الذاكرة) */
+const MEM={};let idb=null;
+try{const r=indexedDB.open('rsa_demo_files',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>idb=r.result}catch(e){}
+const putFile=(id,blob)=>{MEM[id]=blob;try{idb&&idb.transaction('f','readwrite').objectStore('f').put(blob,id)}catch(e){}};
+const getFile=id=>new Promise(res=>{if(MEM[id])return res(MEM[id]);try{const q=idb.transaction('f').objectStore('f').get(id);q.onsuccess=()=>{if(q.result)MEM[id]=q.result;res(q.result||null)};q.onerror=()=>res(null)}catch(e){res(null)}});
+
+/* ---------- أدوات عامة ---------- */
+let me='hassan',view={v:'list',tab:'all',q:''};
+const isEuro=()=>P(me).side==='euro';
+const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2600)};
+const size=b=>b>1e6?(b/1e6).toFixed(1)+' MB':Math.max(1,Math.round(b/1e3))+' KB';
+const statusPill=t=>`<span class="pill s${t.status}">${STATUS[t.status]}</span>`;
+const decTxt=c=>c?`${c} — ${DEC[c][0]}`:'—';
+function visible(){return S.tx.filter(t=>isEuro()||t.to===me).sort((a,b)=>(b.date+b.id).localeCompare(a.date+a.id))}
+function addLog(t,txt){t.log.push([now(),me,txt])}
+async function saveBlob(name,blob){
+ try{if(window.claude&&claude.use){const d=await claude.use('downloads');if(d){await d.save({filename:name,data:blob});return true}}}catch(e){toast('ما انحفظ الملف');return false}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);return true}
+const need=()=>{if(!window.XLSX||!window.JSZip){toast('مكتبات التصدير ما تحمّلت بعد، جرّب بعد ثواني');return false}return true};
+function sheet(aoa,cols){const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!cols']=cols.map(w=>({wch:w}));return ws}
+function book(sheets){const wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};for(const[n,ws]of sheets)XLSX.utils.book_append_sheet(wb,ws,n);return new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+
+/* ---------- القائمة ---------- */
+function renderList(){
+ const all=visible(),q=norm(view.q);
+ const cnt=k=>k==='all'?all.length:all.filter(t=>t.status==k).length;
+ let rows=all.filter(t=>view.tab==='all'||t.status==view.tab);
+ if(q)rows=rows.filter(t=>norm([t.no,t.title,t.from,t.region,t.auditors.map(a=>P(a).name).join(' ')].join(' ')).includes(q));
+ const tabs=[['all','الكل'],[1,STATUS[1]],[2,STATUS[2]],[3,STATUS[3]]];
+ $('#app').innerHTML=`
+ <div class="card">
+  <div class="row"><h2 style="margin:0">${isEuro()?'كل المعاملات':'المعاملات المرسلة لي'}</h2><span class="sp"></span>
+   ${isEuro()?'<button class="btn p" id="bNew">+ معاملة جديدة</button>':''}
+   <button class="btn" id="bXls">تصدير Excel</button></div>
+  <div class="row" style="margin-top:12px"><div class="tabs">${tabs.map(([k,l])=>`<button class="tab ${view.tab==k?'on':''}" data-tab="${k}">${l}<b>${cnt(k)}</b></button>`).join('')}</div>
+   <input class="search" id="q" type="search" placeholder="ابحث برقم المعاملة أو العنوان أو المقاول أو المدقق" value="${esc(view.q)}"></div>
+ </div>
+ <div class="card scroll" style="padding:0">
+  <table class="stack"><thead><tr><th>رقم المعاملة</th><th>العنوان</th><th>تاريخ الورود</th><th>الجهة</th><th>المدققون</th><th>الملاحظات</th><th>الحالة</th><th>أُرسلت إلى</th></tr></thead>
+  <tbody>${rows.map(t=>`<tr class="go" data-id="${t.id}" tabindex="0"><td class="ltr">${esc(t.no)}</td><td><b>${esc(t.title)}</b><div class="mut">${esc(t.region)} · ${esc(t.kinds.join('، '))}</div></td><td class="ltr">${t.date}</td><td>${esc(t.from)}</td><td>${t.auditors.map(a=>esc(P(a).name)).join('<br>')}</td><td>${t.notes.length}</td><td>${statusPill(t)}</td><td>${t.to?esc(P(t.to).name):'—'}</td></tr>`).join('')}</tbody></table>
+  ${rows.length?'':'<div class="empty">ما فيه معاملات هنا</div>'}
+ </div>`;
+ $('#bNew')&&($('#bNew').onclick=()=>{view={v:'new'};render()});
+ $('#bXls').onclick=()=>exportRegister(rows);
+ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{view.tab=b.dataset.tab;render()});
+ const qi=$('#q');qi.oninput=()=>{view.q=qi.value;const p=qi.selectionStart;renderList();const n=$('#q');n.focus();n.setSelectionRange(p,p)};
+ document.querySelectorAll('tr.go').forEach(r=>{const o=()=>{view={v:'tx',id:r.dataset.id};render()};r.onclick=o;r.onkeydown=e=>{if(e.key==='Enter')o()}});
+}
+function exportRegister(rows){
+ if(!need())return;
+ const h=['رقم المعاملة','تاريخ الورود','عنوان المعاملة','المنطقة','الجهة / المقاول','نوع المعاملة','المدققون','عدد الملاحظات','منها يلزم إجراء','توصية فريق التدقيق','قرار الهيئة','رد الهيئة','أرسلها','أُرسلت إلى','تاريخ الإرسال','تاريخ الإصدار','الحالة','أيام حتى الإرسال'];
+ const days=t=>t.sentAt?Math.round((new Date(t.sentAt.slice(0,10))-new Date(t.date))/864e5):'';
+ const a=[h,...rows.map(t=>[t.no,t.date,t.title,t.region,t.from,t.kinds.join('، '),t.auditors.map(x=>P(x).name).join('، '),t.notes.length,t.notes.filter(n=>n.type==1).length,decTxt(t.rec),decTxt(t.final),t.reply||'',t.sentBy?P(t.sentBy).name:'',t.to?P(t.to).name:'',t.sentAt||'',t.doneAt||'',STATUS[t.status],days(t)])];
+ const n=[['رقم المعاملة','عنوان المعاملة','م','المرجع (صفحة/مخطط)','الملاحظة','النوع','الكاتب','الجهة','التاريخ']];
+ rows.forEach(t=>t.notes.forEach((x,i)=>n.push([t.no,t.title,i+1,x.ref,x.text,x.type==1?'يلزم إجراء':'توصية',P(x.by).name,x.src==='rga'?'الهيئة':'فريق التدقيق',x.at])));
+ saveBlob(`سجل معاملات التدقيق ${today()}.xlsx`,book([['سجل المعاملات',sheet(a,[14,12,48,12,28,18,30,10,10,22,22,30,18,18,16,16,12,10])],['الملاحظات',sheet(n,[14,40,5,16,60,12,18,12,16])]])).then(ok=>ok&&toast('انصدر ملف Excel'));
+}
+
+/* ---------- معاملة جديدة ---------- */
+let draftFiles=[];
+function renderNew(){
+ draftFiles=[];
+ $('#app').innerHTML=`
+ <div class="card"><div class="row"><button class="btn sm" id="back">→ رجوع للقائمة</button></div>
+ <h2 style="margin-top:12px">معاملة جديدة</h2>
+ <form id="fNew" novalidate>
+  <div class="fg">
+   <div class="f"><label class="req" for="no">رقم المعاملة</label><input id="no" inputmode="numeric" dir="ltr" autocomplete="off"><div class="hint">من إيميل الهيئة</div><div id="dup"></div></div>
+   <div class="f"><label class="req" for="date">تاريخ الورود</label><input id="date" type="date" value="${today()}"></div>
+   <div class="f" style="grid-column:1/-1"><label class="req" for="title">عنوان المعاملة</label><input id="title" placeholder="مثال: مخطط وسائل السلامة لأعمال صيانة طريق …"></div>
+   <div class="f"><label class="req" for="region">المنطقة</label><select id="region">${REGIONS.map(r=>`<option ${r==='تبوك'?'selected':''}>${r}</option>`).join('')}</select></div>
+   <div class="f"><label for="from">الجهة / المقاول</label><input id="from" list="fromList" autocomplete="off"><datalist id="fromList">${[...new Set(S.tx.map(t=>t.from))].map(f=>`<option value="${esc(f)}">`).join('')}</datalist></div>
+   <div class="f" style="grid-column:1/-1"><label>نوع المعاملة</label><div class="chips">${KINDS.map(k=>`<label class="chip"><input type="checkbox" name="kind" value="${k}">${k}</label>`).join('')}</div></div>
+  </div>
+  <div class="f" style="margin-top:14px"><label>المرفقات</label>
+   <div class="drop" id="drop">اسحب مرفقات إيميل الهيئة هنا، أو <button type="button" class="btn sm" id="pick">اختر الملفات</button><input type="file" id="fileIn" multiple hidden></div>
+   <ul class="files" id="fl"></ul></div>
+  <div class="f" style="margin-top:14px"><label class="req">فريق التدقيق</label><div class="chips">${PEOPLE.filter(p=>p.side==='euro').map(p=>`<label class="chip"><input type="checkbox" name="aud" value="${p.id}" ${p.id===me?'checked':''}>${esc(p.name)}</label>`).join('')}</div><div class="hint">مدققين اثنين على الأقل</div></div>
+  <div id="fErr"></div>
+  <div class="row" style="margin-top:16px"><button class="btn p" type="submit">حفظ وفتح المعاملة</button></div>
+ </form></div>`;
+ $('#back').onclick=()=>{view={v:'list',tab:'all',q:''};render()};
+ const no=$('#no');no.oninput=()=>{const v=no.value.trim();const m=v.length>3&&S.tx.find(t=>t.no.includes(v)||v.includes(t.no));$('#dup').innerHTML=m?`<div class="warn">نفس الرقم مسجّل: <b>${esc(m.title)}</b> (${STATUS[m.status]}). إذا هذا إصدار جديد، سجّله برقمه الجديد وبيرتبط بها.</div>`:''};
+ const fi=$('#fileIn');$('#pick').onclick=()=>fi.click();fi.onchange=()=>addDraft(fi.files);
+ const d=$('#drop');d.ondragover=e=>{e.preventDefault();d.classList.add('on')};d.ondragleave=()=>d.classList.remove('on');d.ondrop=e=>{e.preventDefault();d.classList.remove('on');addDraft(e.dataTransfer.files)};
+ $('#fNew').onsubmit=e=>{e.preventDefault();createTx()};
+}
+function addDraft(list){for(const f of list)draftFiles.push(f);$('#fl').innerHTML=draftFiles.map((f,i)=>`<li><span class="sp">${esc(f.name)} <span class="mut">${size(f.size)}</span></span><button type="button" class="btn sm x" data-rm="${i}">حذف</button></li>`).join('');document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{draftFiles.splice(+b.dataset.rm,1);addDraft([])})}
+function createTx(){
+ const no=$('#no').value.trim(),title=$('#title').value.trim(),aud=[...document.querySelectorAll('[name=aud]:checked')].map(c=>c.value);
+ const errs=[];if(!no)errs.push('رقم المعاملة');if(!title)errs.push('العنوان');if(aud.length<2)errs.push('مدققين اثنين على الأقل');
+ if(errs.length){$('#fErr').innerHTML=`<div class="err">ناقص: ${errs.join('، ')}</div>`;return}
+ const prev=S.tx.find(t=>t.no===no);
+ const t={id:uid(),no,date:$('#date').value||today(),title,region:$('#region').value,from:$('#from').value.trim(),kinds:[...document.querySelectorAll('[name=kind]:checked')].map(c=>c.value),auditors:aud,status:1,rec:'',files:[],notes:[],log:[],prev:prev?prev.id:''};
+ for(const f of draftFiles){const id=uid();putFile(id,f);t.files.push({id,name:f.name,size:f.size})}
+ addLog(t,`سجّل المعاملة${t.files.length?` ورفع ${t.files.length} مرفق`:''}`);
+ S.tx.push(t);save();toast('انحفظت المعاملة');view={v:'tx',id:t.id};render();
+}
+
+/* ---------- صفحة المعاملة ---------- */
+function renderTx(){
+ const t=S.tx.find(x=>x.id===view.id);if(!t){view={v:'list',tab:'all',q:''};return render()}
+ const euro=isEuro(),mine=euro||t.to===me;
+ if(!mine){view={v:'list',tab:'all',q:''};return render()}
+ const canNote=(euro&&t.status===1)||(!euro&&t.status===2);
+ const stepName=['الاستلام','التدقيق','عند الهيئة','صدرت'];
+ const prev=t.prev&&S.tx.find(x=>x.id===t.prev);
+ $('#app').innerHTML=`
+ <div class="row" style="margin-bottom:12px"><button class="btn sm" id="back">→ رجوع للقائمة</button></div>
+ <div class="card">
+  <div class="th"><div><div class="mut ltr" style="text-align:start">${esc(t.no)}</div><h2>${esc(t.title)}</h2></div>${statusPill(t)}</div>
+  <div class="steps">${stepName.map((s,i)=>`<div class="st ${i<t.status||(t.status===3&&i===3)?'done':i===t.status?'now':''}">${s}</div>`).join('')}</div>
+  <div class="meta">
+   <div><span>تاريخ الورود</span><b class="ltr">${t.date}</b></div>
+   <div><span>المنطقة</span><b>${esc(t.region)}</b></div>
+   <div><span>الجهة / المقاول</span><b>${esc(t.from||'—')}</b></div>
+   <div><span>نوع المعاملة</span><b>${esc(t.kinds.join('، ')||'—')}</b></div>
+   <div><span>فريق التدقيق</span><b>${t.auditors.map(a=>esc(P(a).name)).join('، ')}</b></div>
+   <div><span>أُرسلت إلى</span><b>${t.to?`${esc(P(t.to).name)} <span class="mut ltr">${t.sentAt}</span>`:'—'}</b></div>
+   ${t.sentBy?`<div><span>أرسلها</span><b>${esc(P(t.sentBy).name)}</b></div>`:''}
+   <div><span>توصية فريق التدقيق</span><b>${decTxt(t.rec)}</b></div>
+   ${t.status===3?`<div><span>قرار الهيئة</span><b>${decTxt(t.final)}</b></div>`:''}
+  </div>
+  ${prev?`<div class="warn">إصدار جديد من معاملة سابقة بنفس الرقم: <a href="#" id="prevL">${esc(prev.title)}</a> (${prev.notes.length} ملاحظة).</div>`:''}
+ </div>
+ <div class="two">
+  <div>
+   <div class="card"><h2>الملاحظات (${t.notes.length})</h2>
+    <div class="scroll"><table class="stack"><thead><tr><th>م</th><th>المرجع</th><th>الملاحظة</th><th>النوع</th><th>الكاتب</th><th></th></tr></thead>
+    <tbody>${t.notes.map((n,i)=>`<tr><td>${i+1}</td><td>${esc(n.ref||'—')}</td><td>${esc(n.text)}</td><td><span class="pill ${n.type==1?'k1':'k2'}">${n.type==1?'يلزم إجراء':'توصية'}</span></td><td>${esc(P(n.by).name)}${n.src==='rga'?'<span class="src">الهيئة</span>':''}<div class="mut ltr">${n.at}</div></td><td>${canNote&&n.by===me?`<button class="btn sm x" data-del="${n.id}">حذف</button>`:''}</td></tr>`).join('')}</tbody></table></div>
+    ${t.notes.length?'':'<div class="empty">ما فيه ملاحظات للحين</div>'}
+    ${canNote?`<form class="nadd" id="fNote" novalidate>
+      <div class="f"><input id="nRef" placeholder="المرجع: مخطط/صفحة" aria-label="المرجع"></div>
+      <div class="f sug"><textarea id="nText" placeholder="اكتب الملاحظة… تطلع لك ملاحظات سابقة مشابهة" aria-label="نص الملاحظة" style="min-height:44px"></textarea><ul id="sugL" hidden></ul></div>
+      <div class="f"><select id="nType" aria-label="النوع"><option value="1">يلزم إجراء</option><option value="2">توصية</option></select></div>
+      <button class="btn p" type="submit">إضافة</button></form>`:`<div class="mut" style="margin-top:8px">${t.status===3?'المعاملة صدرت، والملاحظات للاطلاع.':euro?'المعاملة عند الهيئة، والملاحظات للاطلاع.':''}</div>`}
+   </div>
+   ${euro&&t.status===1?renderSend(t):''}
+   ${!euro&&t.status>=2?renderRga(t):''}
+   ${euro&&t.status===3?`<div class="card"><h2>رد الهيئة</h2><div><b>القرار:</b> ${decTxt(t.final)}</div>${t.reply?`<p style="margin:8px 0 0">${esc(t.reply)}</p>`:''}<div class="mut">صدّرها ${esc(P(t.to).name)} في <span class="ltr">${t.doneAt}</span></div></div>`:''}
+  </div>
+  <div>
+   <div class="card"><h2>المرفقات (${t.files.length})</h2>
+    <ul class="files">${t.files.map(f=>`<li><span class="sp"><a href="#" data-open="${f.id}">${esc(f.name)}</a> <span class="mut">${size(f.size)}</span></span></li>`).join('')}</ul>
+    ${t.files.length?'':'<div class="mut">ما فيه مرفقات</div>'}
+    ${euro&&t.status===1?'<div class="row" style="margin-top:10px"><button class="btn sm" id="addF">+ إضافة مرفق</button><input type="file" id="addFi" multiple hidden></div>':''}
+   </div>
+   <div class="card"><h2>سجل المعاملة</h2><ul class="tl">${t.log.slice().reverse().map(([at,by,txt])=>`<li>${esc(P(by).name)}: ${esc(txt)}<small class="ltr" style="text-align:start">${at}</small></li>`).join('')}</ul></div>
+  </div>
+ </div>`;
+ $('#back').onclick=()=>{view={v:'list',tab:'all',q:''};render()};
+ $('#prevL')&&($('#prevL').onclick=e=>{e.preventDefault();view={v:'tx',id:prev.id};render()});
+ document.querySelectorAll('[data-open]').forEach(a=>a.onclick=async e=>{e.preventDefault();const f=t.files.find(x=>x.id===a.dataset.open);const b=await getFile(f.id);if(!b)return toast('هذا مرفق افتراضي في العينة، ما له ملف');a.href=URL.createObjectURL(b);a.target='_blank';a.removeAttribute('data-open');a.click()});
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{t.notes=t.notes.filter(n=>n.id!==b.dataset.del);addLog(t,'حذف ملاحظة');save();render()});
+ if($('#addF')){const fi=$('#addFi');$('#addF').onclick=()=>fi.click();fi.onchange=()=>{for(const f of fi.files){const id=uid();putFile(id,f);t.files.push({id,name:f.name,size:f.size})}addLog(t,`رفع ${fi.files.length} مرفق`);save();render()}}
+ if($('#fNote'))bindNote(t);
+ if(euro&&t.status===1)bindSend(t);
+ if(!euro&&t.status>=2)bindRga(t);
+}
+function bindNote(t){
+ const tx=$('#nText'),ul=$('#sugL');let hit=[],sel=-1;
+ const show=()=>{const q=norm(tx.value);hit=q.length<3?[]:Object.entries(S.lib).concat(allNotes()).filter(([k])=>k.includes(q)).reduce((a,[k,v])=>(a.some(x=>x[0]===k)?a:[...a,[k,v]]),[]).sort((a,b)=>b[1].n-a[1].n).slice(0,5);sel=-1;ul.hidden=!hit.length;ul.innerHTML=hit.map(([,v],i)=>`<li data-i="${i}">${esc(v.text)}<small>استُخدمت ${v.n} مرة</small></li>`).join('');ul.querySelectorAll('li').forEach(li=>li.onmousedown=e=>{e.preventDefault();pick(+li.dataset.i)})};
+ const pick=i=>{tx.value=hit[i][1].text;ul.hidden=true;tx.focus()};
+ tx.oninput=show;tx.onblur=()=>setTimeout(()=>ul.hidden=true,150);
+ tx.onkeydown=e=>{if(ul.hidden)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+hit.length)%hit.length;ul.querySelectorAll('li').forEach((l,i)=>l.classList.toggle('on',i===sel))}else if(e.key==='Enter'&&sel>=0){e.preventDefault();pick(sel)}else if(e.key==='Escape')ul.hidden=true};
+ $('#fNote').onsubmit=e=>{e.preventDefault();const text=tx.value.trim();if(!text)return toast('اكتب نص الملاحظة');
+  t.notes.push({id:uid(),ref:$('#nRef').value.trim(),text,type:+$('#nType').value,by:me,at:now(),src:isEuro()?'euro':'rga'});
+  const k=norm(text);S.lib[k]={text,n:((S.lib[k]||{}).n||0)+1};addLog(t,isEuro()?'أضاف ملاحظة':'أضاف ملاحظة الهيئة');save();render();setTimeout(()=>$('#nText')&&$('#nText').focus(),0)};
+}
+function allNotes(){const m={};S.tx.forEach(t=>t.notes.forEach(n=>{const k=norm(n.text);m[k]=m[k]||{text:n.text,n:0};m[k].n++}));return Object.entries(m)}
+
+/* إرسال للهيئة (فريق التدقيق) */
+function renderSend(t){return `<div class="card"><h2>التوصية والإرسال للهيئة</h2>
+ <div class="f"><label class="req">توصية فريق التدقيق</label><div class="dec">${Object.entries(DEC).map(([k,[a,b]])=>`<label><input type="radio" name="rec" value="${k}" ${t.rec===k?'checked':''}><span><b>${k} — ${a}</b><small>${b}</small></span></label>`).join('')}</div></div>
+ <div class="fg" style="margin-top:14px"><div class="f"><label class="req" for="to">أرسلها إلى</label><select id="to"><option value="">اختر موظف الهيئة</option>${PEOPLE.filter(p=>p.side==='rga').map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></div>
+ <div class="f"><label for="msg">رسالة مرافقة (اختياري)</label><input id="msg" placeholder="مثال: عاجلة قبل بدء الأعمال"></div></div>
+ <div id="sErr"></div>
+ <div class="row" style="margin-top:14px"><button class="btn p" id="bSend">أرسل للهيئة</button><span class="mut">بعد الإرسال تنقفل الملاحظات عندنا وتنتقل المعاملة لموظف الهيئة.</span></div></div>`}
+function bindSend(t){
+ document.querySelectorAll('[name=rec]').forEach(r=>r.onchange=()=>{t.rec=r.value;save()});
+ $('#bSend').onclick=()=>{const to=$('#to').value,errs=[];if(!t.rec)errs.push('التوصية');if(!to)errs.push('موظف الهيئة');if(['B','C','D','E'].includes(t.rec)&&!t.notes.length)errs.push('ملاحظة واحدة على الأقل لهذه التوصية');
+  if(t.rec==='A'&&t.notes.some(n=>n.type==1))errs.push('ما ينفع «معتمد» وفيه ملاحظة «يلزم إجراء»');
+  if(errs.length){$('#sErr').innerHTML=`<div class="err">${errs.join('، ')}</div>`;return}
+  Object.assign(t,{to,status:2,sentAt:now(),sentBy:me,msg:$('#msg').value.trim(),final:t.rec});addLog(t,`أرسلها إلى ${P(to).name}`);save();toast(`انرسلت إلى ${P(to).name}`);render()};
+}
+
+/* شاشة موظف الهيئة */
+function letterText(t){const d=t.final||t.rec,n=t.notes.length;
+ return `السادة / ${t.from||'…'}                    المحترمين
+
+السلام عليكم ورحمة الله وبركاته،
+
+الموضوع: نتيجة تدقيق السلامة المرورية — المعاملة رقم ${t.no}
+
+بالإشارة إلى المعاملة رقم ${t.no} بتاريخ ${t.date} بخصوص «${t.title}»، نفيدكم بأنه تمت مراجعتها من قبل فريق تدقيق السلامة المرورية، وكانت النتيجة: ${d?DEC[d][0]:'…'}.
+${n?`
+ونرفق لكم ورقة الملاحظات (عددها ${n}، منها ${t.notes.filter(x=>x.type==1).length} يلزم إجراء)${['C','D'].includes(d)?'، ونأمل تعديل المخططات بموجبها وإعادة تقديمها':'، ونأمل الأخذ بها عند التنفيذ'}.
+`:''}${t.reply?`
+${t.reply}
+`:''}
+وتقبلوا تحياتنا،
+
+${P(t.to).name}
+الهيئة العامة للطرق`}
+function renderRga(t){const done=t.status===3;return `<div class="card"><h2>${done?'المعاملة صدرت':'رد الهيئة وإصدار المعاملة'}</h2>
+ ${t.msg?`<div class="warn"><b>رسالة ${esc(P(t.sentBy).name)}:</b> ${esc(t.msg)}</div>`:''}
+ <div class="fg" style="margin-top:12px"><div class="f"><label for="fin">القرار النهائي</label><select id="fin" ${done?'disabled':''}>${Object.entries(DEC).map(([k,[a]])=>`<option value="${k}" ${(t.final||t.rec)===k?'selected':''}>${k} — ${a}${k===t.rec?' (توصية فريق التدقيق)':''}</option>`).join('')}</select></div>
+ <div class="f"><label for="rep">رد الهيئة (اختياري)</label><input id="rep" value="${esc(t.reply||'')}" ${done?'disabled':''} placeholder="يظهر في الخطاب"></div></div>
+ <div class="f" style="margin-top:12px"><label for="let">نص الخطاب للمقاول</label><textarea class="letter" id="let" ${done?'readonly':''}>${esc(t.letter||letterText(t))}</textarea>
+ ${done?'':'<div class="row" style="margin-top:6px"><button class="btn sm" id="regen">أعد كتابة الخطاب من البيانات</button></div>'}</div>
+ <div class="row" style="margin-top:14px">${done?'<button class="btn p" id="bZip">نزّل حزمة المعاملة مرة ثانية</button>':'<button class="btn gold" id="bZip">صدّر المعاملة</button>'}<button class="btn" id="bCopy">انسخ نص الخطاب</button></div>
+ <div class="mut" style="margin-top:6px">التصدير ينزّل ملف مضغوط فيه: الخطاب (Word)، وورقة الملاحظات (Excel)، وكل المرفقات. بعدها ترسلها للمقاول من أوتلوك أو نظام الهيئة.</div></div>`}
+function bindRga(t){
+ const done=t.status===3;
+ if(!done){$('#fin').onchange=()=>{t.final=$('#fin').value;$('#let').value=letterText(t);t.letter='';save()};
+  $('#rep').onchange=()=>{t.reply=$('#rep').value.trim();$('#let').value=letterText(t);t.letter='';save()};
+  $('#let').onchange=()=>{t.letter=$('#let').value;save()};
+  $('#regen').onclick=()=>{t.letter='';$('#let').value=letterText(t);save()}}
+ $('#bCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#let').value);toast('انسخ نص الخطاب')}catch(e){$('#let').select();toast('حدد النص وانسخه يدوياً')}};
+ $('#bZip').onclick=()=>exportTx(t);
+}
+async function exportTx(t){
+ if(!need())return;
+ if(t.status===2){t.final=$('#fin').value;t.reply=$('#rep').value.trim();t.letter=$('#let').value}
+ const letter=t.letter||letterText(t);
+ const z=new JSZip(),base=`معاملة ${t.no}`;
+ const doc=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>body{font-family:Cairo,Arial;font-size:14pt;direction:rtl;text-align:right;line-height:1.8}</style></head><body dir="rtl">${esc(letter).replace(/\n/g,'<br>')}</body></html>`;
+ z.file(`${base} - خطاب.doc`,'﻿'+doc);
+ const head=[['ورقة ملاحظات تدقيق السلامة المرورية'],[],['رقم المعاملة',t.no],['العنوان',t.title],['تاريخ الورود',t.date],['الجهة / المقاول',t.from],['المنطقة',t.region],['فريق التدقيق',t.auditors.map(a=>P(a).name).join('، ')],['توصية فريق التدقيق',decTxt(t.rec)],['القرار النهائي',decTxt(t.final)],['موظف الهيئة',P(t.to).name],[],['م','المرجع','الملاحظة','النوع','الكاتب','الجهة']];
+ t.notes.forEach((n,i)=>head.push([i+1,n.ref,n.text,n.type==1?'يلزم إجراء':'توصية',P(n.by).name,n.src==='rga'?'الهيئة':'فريق التدقيق']));
+ z.file(`${base} - ورقة الملاحظات.xlsx`,await book([['الملاحظات',sheet(head,[18,16,70,12,20,14])]]).arrayBuffer());
+ let missing=0;for(const f of t.files){const b=await getFile(f.id);if(b)z.file(`المرفقات/${f.name}`,b);else missing++}
+ const blob=await z.generateAsync({type:'blob'});
+ const ok=await saveBlob(`${base}.zip`,blob);if(!ok)return;
+ if(t.status===2){t.status=3;t.doneAt=now();addLog(t,'صدّر المعاملة');save();render()}
+ toast(missing?`انصدرت (${missing} مرفق افتراضي ما له ملف)`:'انصدرت المعاملة');
+}
+
+/* ---------- عام ---------- */
+function render(){if(view.v==='new'&&isEuro())renderNew();else if(view.v==='tx')renderTx();else{view.v='list';renderList()}window.scrollTo(0,0)}
+const sel=$('#me');sel.innerHTML=`<optgroup label="فريق التدقيق (يورو)">${PEOPLE.filter(p=>p.side==='euro').map(p=>`<option value="${p.id}">${p.name}</option>`).join('')}</optgroup><optgroup label="موظفو الهيئة">${PEOPLE.filter(p=>p.side==='rga').map(p=>`<option value="${p.id}">${p.name}</option>`).join('')}</optgroup>`;
+try{const m=localStorage.getItem(KEY+'_me');if(m&&PEOPLE.some(p=>p.id===m))me=m}catch(e){}
+sel.value=me;sel.onchange=()=>{me=sel.value;try{localStorage.setItem(KEY+'_me',me)}catch(e){}view={v:'list',tab:'all',q:''};render()};
+render();
+}
+</script>
+</body>
+</html>
