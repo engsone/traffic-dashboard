@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تقارير حوادث السلامة</title>
-<meta name="robots" content="noindex,nofollow">
-<link rel="icon" href="eurogroup.png">
+<meta name="robots" content="noindex"><title>تقارير حوادث السلامة</title>
+<meta name="claude:search" content="Arabic clickable sample of a safety report form. The person picks accident, near miss or occupational disease, then an accident kind such as run-over or bridge collapse, sets how many deaths and injuries there were, and sees which report sections appear, beside sample report pages. Green and gold report styling.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#12211d);--ink:light-dark(#1d2a28,#e8f0ed);--mut:light-dark(#566560,#a3b5af);--g:#4D7F71;--gd:light-dark(#2f5a4d,#9fcbbd);--gold:light-dark(#8a720c,#e0c04a);--soft:light-dark(#EDF3F1,#1b3029);--line:light-dark(#b9cdc6,#37554b)}
@@ -41,11 +40,17 @@ ol em{font-style:normal;font-size:13px;font-weight:700;margin-inline-start:auto;
 .pages img{flex:0 0 100%;width:100%;scroll-snap-align:center;border-radius:6px;box-shadow:0 2px 10px #0003;display:block;aspect-ratio:210/297;background:#fff}
 .nav{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.nav button{min-height:44px;padding:4px 20px;border-radius:22px;border:0;background:var(--g);color:#fff;font-weight:700}
 .none{background:var(--soft);border-radius:12px;padding:34px 24px;text-align:center}
+.pages .pp{flex:0 0 100%;width:100%;scroll-snap-align:center;position:relative}.pages .pp>img{width:100%}
+.mine{position:absolute;background:#fff;display:grid;place-items:center}.pages .mine img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:contain;box-shadow:none;border-radius:0}
+.draw{min-height:44px;padding:4px 18px;border-radius:22px;border:0;background:#BB9D14;color:#1d2a28;font-weight:700}li .draw{min-height:36px;margin-inline-start:auto;font-size:14px;padding:2px 14px}li .draw+em{margin-inline-start:6px}
+.nav .draw{background:#BB9D14;color:#1d2a28;margin-inline:auto}.one img{width:100%;display:block;border-radius:8px;background:#fff}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;margin:0;background:var(--bg);color:var(--ink)}dialog[open]{display:grid;grid-template-rows:auto 1fr}dialog>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px max(12px,2vw);background:#2f5a4d;color:#fff}dialog>div button{min-height:44px;padding:4px 18px;border-radius:22px;border:1.5px solid #ffffff99;background:none;color:#fff}dialog iframe{width:100%;height:100%;border:0;display:block}
 @media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}.view{position:static;order:-1}}
 </style>
 <main class="w"><section id="acc"><h2>نوع الحادث</h2><div class="kinds" id="kinds"></div>
 <div class="cnt" id="cnt"></div></section>
 <div class="cols"><section><h2 id="st"></h2><ol id="list" aria-live="polite"></ol></section><section class="view" id="view"></section></div></main>
+<dialog id="dk" aria-label="رسم الكروكي"><div><b>خانة الكروكي في التقرير</b><button id="dx">رجوع للتقرير</button></div></dialog>
 <script>{
 const $=i=>document.getElementById(i),S={"accident": ["معلومات عامة", "البلاغ والاستجابة", "الوضع بعد الحادث", "الطريق ومنطقة العمل", "ضوابط السلامة", "آثار الحادث", "المتوفون", "المصابون", "الأطراف والشهود", "المركبة", "التسلسل الزمني", "الكروكي", "الموقع والصور", "الأدلة", "الوثائق التي تمت مراجعتها", "تحليل الأسباب: لماذا؟ خمس مرات", "تحليل الحواجز", "الأسباب", "الإجراءات والتدابير", "الدروس المستفادة", "الخسائر الاقتصادية", "خلاصة التحقيق", "المرفقات", "الاعتماد"], "collapse": ["معلومات عامة", "البلاغ والاستجابة", "الوضع بعد الحادث", "بيانات المنشأة", "ضوابط السلامة", "آثار الحادث", "المصابون", "الأطراف والشهود", "المعدة", "التسلسل الزمني", "الموقع والصور", "الأدلة", "الوثائق التي تمت مراجعتها", "تحليل الأسباب: لماذا؟ خمس مرات", "تحليل الحواجز", "الأسباب", "الإجراءات والتدابير", "الدروس المستفادة", "الخسائر الاقتصادية", "خلاصة التحقيق", "المرفقات", "الاعتماد"], "nearmiss": ["معلومات عامة", "الإبلاغ والإجراء الفوري", "الطريق ومنطقة العمل", "العواقب المحتملة", "ضوابط السلامة", "الأطراف والشهود", "التسلسل الزمني", "الموقع والصور", "الأدلة", "الوثائق التي تمت مراجعتها", "تحليل الأسباب: لماذا؟ خمس مرات", "تحليل الحواجز", "الأسباب", "الإجراءات والتدابير", "الدروس المستفادة", "خلاصة التحقيق", "المرفقات", "الاعتماد"], "disease": ["معلومات عامة", "بيانات العامل", "بيانات المرض المهني", "تاريخ التعرض المهني", "ضوابط السلامة", "التسلسل الزمني للحالة", "الأطراف والشهود", "الأدلة", "الوثائق التي تمت مراجعتها", "تحليل الأسباب: لماذا؟ خمس مرات", "تحليل الحواجز", "الأسباب", "الإجراءات والتدابير", "الدروس المستفادة", "خلاصة التحقيق", "المرفقات", "الاعتماد"]};
 const ic=p=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -63,7 +68,8 @@ const KD=[['دهس',mk(['الطريق ومنطقة العمل'],['المركبة
 ['حريق أو انفجار',mk(['مصدر الاشتعال والمواد'],[],[]),'',0,0,0],
 ['نوع آخر',mk([],[],[]),'',0,0,0]];
 const own={nearmiss:['العواقب المحتملة','الإبلاغ والإجراء الفوري','الطريق ومنطقة العمل'],disease:['بيانات العامل','بيانات المرض المهني','تاريخ التعرض المهني','التسلسل الزمني للحالة']},np={nearmiss:7,disease:6};
-let s={t:'accident',k:0,d:1,i:1},last='';
+let s={t:'accident',k:0,d:1,i:1},last='',IMG={};
+const BX=[5, 5.965, 12.0, 88.07, 44.302],DB='<button class="draw" data-draw="1">ارسم الكروكي</button>';
 const cnt=(k,l)=>`<div><span>${l}</span><button data-c="${k}" data-v="-1" aria-label="إنقاص ${l}">−</button><output>${s[k]}</output><button data-c="${k}" data-v="1" aria-label="زيادة ${l}">+</button></div>`;
 function draw(){
  $('types').innerHTML=TY.map(([k,a,b,i])=>`<button data-t="${k}" aria-pressed="${s.t===k}">${i}<b>${a}</b><span>${b}</span></button>`).join('');
@@ -73,16 +79,20 @@ function draw(){
  let L=A?K[1].flatMap(x=>x==='آثار الحادث'?[x,...(s.d?['المتوفون']:[]),...(s.i?['المصابون']:[])]:[x]):S[s.t];
  const sp=x=>A?!base.includes(x):own[s.t].includes(x);
  $('st').textContent='أقسام التقرير: '+L.length;
- $('list').innerHTML=L.map(x=>x==='المتوفون'||x==='المصابون'?`<li class="cas">${x}<em>${x==='المتوفون'?s.d:s.i} ${x==='المتوفون'?'متوفى':'مصاب'}</em></li>`:sp(x)?`<li class="own">${x}<em>خاص بالنوع</em></li>`:`<li>${x}</li>`).join('');
- const f=A?K[2]:s.t,n=A?K[3]:np[s.t],key=f||'none'+s.k;if(key===last)return;last=key;
- $('view').innerHTML=f?`<h2>شكل التقرير بعد التصدير</h2><div class="pages" id="pg" tabindex="0" aria-label="صفحات التقرير">${Array.from({length:n},(_,i)=>`<img src="${f}-${i+1}.jpg" alt="صفحة ${i+1} من عينة التقرير"${i>1?' loading="lazy"':''}>`).join('')}</div><div class="nav"><button data-g="-1">السابقة</button><span id="no">1 من ${n}</span><button data-g="1">التالية</button></div>`:`<h2>شكل التقرير بعد التصدير</h2><div class="none">نفس تصميم التقارير الأخرى. تتغير الأقسام الملوّنة فقط، ويُتفق على محتواها قبل التنفيذ.</div>`;
+ $('list').innerHTML=L.map(x=>x==='المتوفون'||x==='المصابون'?`<li class="cas">${x}<em>${x==='المتوفون'?s.d:s.i} ${x==='المتوفون'?'متوفى':'مصاب'}</em></li>`:sp(x)?`<li class="own">${x}${x==='الكروكي'?DB:''}<em>خاص بالنوع</em></li>`:`<li>${x}</li>`).join('');
+ const f=A?K[2]:s.t,n=A?K[3]:np[s.t],sk=L.includes('الكروكي'),me=sk&&IMG[s.k],key=(f||'none'+s.k)+(me?me.n:'');if(key===last)return;last=key;
+ $('view').innerHTML=f?`<h2>شكل التقرير بعد التصدير</h2><div class="pages" id="pg" tabindex="0" aria-label="صفحات التقرير">${Array.from({length:n},(_,i)=>`${f==='accident'&&i===BX[0]?`<div class="pp">`:''}<img src="${f}-${i+1}.jpg" alt="صفحة ${i+1} من عينة التقرير"${i>1?' loading="lazy"':''}>${f==='accident'&&i===BX[0]?(me?`<div class="mine" style="left:${BX[1]}%;top:${BX[2]}%;width:${BX[3]}%;height:${BX[4]}%"><img src="${me.u}" alt="الكروكي المرسوم"></div>`:'')+'</div>':''}`).join('')}</div><div class="nav"><button data-g="-1">السابقة</button><span id="no">1 من ${n}</span><button data-g="1">التالية</button></div>${sk?`<div class="nav">${DB}</div>`:''}`:me?`<h2>الكروكي داخل التقرير</h2><div class="none one"><img src="${me.u}" alt="الكروكي المرسوم"></div><div class="nav">${DB}</div>`:`<h2>شكل التقرير بعد التصدير</h2><div class="none">نفس تصميم التقارير الأخرى. تتغير الأقسام الملوّنة فقط، ويُتفق على محتواها قبل التنفيذ.</div>`;
  const p=$('pg');if(p)p.onscroll=()=>{$('no').textContent=cur()+1+' من '+n};
 }
+const dk=$('dk');let fr=null,nn=0;
+const openK=()=>{if(!fr){fr=document.createElement('iframe');fr.title='أداة رسم الكروكي';if(!/github\.io$/.test(location.hostname))fr.setAttribute('sandbox','allow-scripts');fr.src='sketch.html?in=1';dk.append(fr)}dk.showModal();document.documentElement.style.overflow='hidden'};
+dk.addEventListener('close',()=>{document.documentElement.style.overflow=''});
+addEventListener('message',e=>{if(!fr||e.source!==fr.contentWindow)return;const d=e.data;if(!d||d.t!=='kroki'||typeof d.img!=='string'||!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(d.img))return;IMG[s.k]={u:d.img,n:++nn};dk.close();draw();$('view').scrollIntoView({block:'start'});const p=$('pg');if(p&&KD[s.k][2]==='accident')requestAnimationFrame(()=>{p.style.scrollBehavior='auto';p.scrollLeft+=p.children[BX[0]].getBoundingClientRect().left-p.getBoundingClientRect().left-14;p.style.scrollBehavior=''})});
 const cur=()=>{const p=$('pg'),m=p.getBoundingClientRect();let b=0,d=1e9;[...p.children].forEach((c,i)=>{const x=Math.abs(c.getBoundingClientRect().left-m.left-14);if(x<d){d=x;b=i}});return b};
 const go=v=>{const p=$('pg');if(!p)return;const c=p.children[Math.max(0,Math.min(p.children.length-1,cur()+v))];p.scrollBy({left:c.getBoundingClientRect().left-p.getBoundingClientRect().left-14,behavior:'smooth'})};
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;if(D.draw)return openK();if(b.id==='dx')return dk.close();
  if(D.t)s.t=D.t;else if(D.k){s.k=+D.k;s.d=KD[s.k][4];s.i=KD[s.k][5]}else if(D.c)s[D.c]=Math.max(0,Math.min(20,s[D.c]+ +D.v));else if(D.g)return go(+D.g);
  const q=D.t?`[data-t="${D.t}"]`:D.k?`[data-k="${D.k}"]`:`[data-c="${D.c}"][data-v="${D.v}"]`;draw();document.querySelector(q)?.focus()});
 document.addEventListener('keydown',e=>{if(document.activeElement?.id==='pg'){if(e.key==='ArrowLeft'){e.preventDefault();go(1)}if(e.key==='ArrowRight'){e.preventDefault();go(-1)}}});
-draw();
+const h=window.claude?.hot;h?.snapshot?.(()=>s);const start=d=>{if(d&&d.t)s={...s,...d};draw()};h?.ready?h.ready(start):start(h?.data);
 }</script></body></html>
